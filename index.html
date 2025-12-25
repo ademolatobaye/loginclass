@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Class</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="container">
+
+
+        <div id="left">
+
+            <div id="login">
+
+                <form method="post" name="myform" onsubmit="return validateform()"> <br>
+
+                    <fieldset>
+                        <legend>Create Login Account</legend> <br>
+
+                          <label for="fullname">Fullname</label> <br>
+                    <input type="text" name="fullname" id="fullname" placeholder="Enter Fullname"> <br><br>
+
+                          <label for="email">Email</label> <br>
+                    <input type="email" name="email" id="email" placeholder="Enter Email"> <br><br>
+
+                          <label for="password">Password</label> <br>
+                    <input type="password" name="password" id="password" placeholder="Enter Password" oninput="check()"> <br><br>
+
+                          <label for="password2">Confirm Password</label> <br>
+                    <input type="password" name="password2" id="password2" placeholder="Confirm Password" oninput="check()">
+
+                    <span id="error"></span> <br><br>
+
+                    <button type="submit">Submit</button>
+
+                    </fieldset>
+
+                  
+                </form>
+
+                       <script type="text/javascript">
+                        function validateform(){
+                            let fullname = document.forms["myform"]["fullname"].value;
+                            let email = document.forms["myform"]["email"].value;
+                            let password = document.forms["myform"]["password"].value;
+                            let password2 = document.forms["myform"]["password2"].value;
+
+                            if (fullname == null || fullname == ""){
+                                alert("Fullname cannot be empty.");
+                                return false;
+                            }
+
+                            if (email == null || email == ""){
+                                alert("Email cannot be empty.");
+                                return false;
+                            }
+                            if (password == null || password == ""){
+                                alert("Password cannot be empty.");
+                                return false;
+                            }
+                            alert(`Dear ${fullname}, your emaill address is ${email} while your chosen password is ${password}.`);
+            
+                        }
+
+
+
+                        function check(){
+                            let password = document.getElementById("password").value;
+                            let password2 = document.getElementById("password2").value;
+
+                            if(password != password2){
+                                document.getElementById("error").innerHTML = "Password does not match.";
+                                document.getElementById("error").style.color = "red";   
+                            } else{
+                                document.getElementById("error").innerHTML = 'Password matches correctly.';
+                                document.getElementById("error").style.color = 'green';
+                            }
+                        }
+
+                    </script>
+
+            </div>
+
+        </div>
+
+
+        <div id="right">
+
+        </div>
+        
+    </div>
+    
+</body>
+</html>
